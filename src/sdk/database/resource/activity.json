@@ -1,0 +1,232 @@
+{
+  "id": "102019bb537fb577f24895135132559554c",
+  "version": "102019bb54175c878edbb39a6c0afc543ca",
+  "schema": {
+    "name": "activity",
+    "description": "Logs interactions like calls, emails, and meetings associated with contacts or deals.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the activity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Primary key for internal reference."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "type",
+        "description": "Type of the activity performed.",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Activity classification."
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Call"
+          },
+          {
+            "number": 2,
+            "value": "Email"
+          },
+          {
+            "number": 3,
+            "value": "Meeting"
+          },
+          {
+            "number": 4,
+            "value": "Task"
+          },
+          {
+            "number": 5,
+            "value": "Note"
+          }
+        ]
+      },
+      {
+        "name": "title",
+        "description": "Summary title of the activity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business context."
+        }
+      },
+      {
+        "name": "description",
+        "description": "Detailed description of the activity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business context."
+        },
+        "nullable": true
+      },
+      {
+        "name": "contact_id",
+        "description": "ID of the contact associated with this activity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign key reference."
+        },
+        "nullable": true
+      },
+      {
+        "name": "deal_id",
+        "description": "ID of the deal associated with this activity.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Foreign key reference."
+        },
+        "nullable": true
+      },
+      {
+        "name": "completed",
+        "description": "Whether the activity has been completed.",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Status tracking."
+        }
+      },
+      {
+        "name": "due_date",
+        "description": "Date by which the activity is due.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Schedule management."
+        },
+        "nullable": true,
+        "format": "timestamp"
+      },
+      {
+        "name": "completed_at",
+        "description": "Timestamp when the activity was marked completed.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit and tracking."
+        },
+        "nullable": true,
+        "format": "timestamp"
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "contact_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "deal_id"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "contact_id"
+        ],
+        "referenced_entity": {
+          "name": "contact"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      },
+      {
+        "referencing_fields": [
+          "deal_id"
+        ],
+        "referenced_entity": {
+          "name": "deal"
+        },
+        "referenced_fields": [
+          "id"
+        ]
+      }
+    ]
+  },
+  "task": {
+    "id": "6965b2715af05d8bed741517",
+    "root": "6965ae4ca6a6b6b5d851b698",
+    "project": "6965ae4ca6a6b6b5d851b697",
+    "user": "58a1c3f0-b001-7083-7751-6a142d4b2c00"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

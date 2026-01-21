@@ -1,0 +1,153 @@
+{
+  "id": "102019bb537d29b70ada24a70c6fdfdb959",
+  "version": "102019bb537d29b701bae6fc7baa5b640a1",
+  "schema": {
+    "name": "contact",
+    "description": "Stores individual contact information including personal details and notes.",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Primary key for internal reference."
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail."
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "name",
+        "description": "Full name of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Basic contact information."
+        }
+      },
+      {
+        "name": "email",
+        "description": "Email address of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII - Contact mechanism."
+        },
+        "format": "email"
+      },
+      {
+        "name": "phone",
+        "description": "Phone number of the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "PII - Contact mechanism."
+        },
+        "nullable": true
+      },
+      {
+        "name": "company",
+        "description": "Company name associated with the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business context."
+        },
+        "nullable": true
+      },
+      {
+        "name": "notes",
+        "description": "General notes regarding the contact.",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal business notes."
+        },
+        "nullable": true
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "email"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "name"
+        ],
+        "order": false
+      }
+    ]
+  },
+  "task": {
+    "id": "6965ae4ca6a6b6b5d851b698",
+    "root": "6965ae4ca6a6b6b5d851b698",
+    "project": "6965ae4ca6a6b6b5d851b697",
+    "user": "58a1c3f0-b001-7083-7751-6a142d4b2c00"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}
