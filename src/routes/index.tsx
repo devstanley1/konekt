@@ -851,17 +851,17 @@ Example: "Schedule demo call with John at Acme Corp"`;
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b bg-background/95 backdrop-blur sticky top-0 z-40">
-        <div className="container flex h-16 items-center justify-between px-4">
+        <div className="container flex h-14 sm:h-16 items-center justify-between px-3 sm:px-4">
           <div className="flex items-center gap-2">
-            <Target className="h-6 w-6 text-primary" />
-            <h1 className="text-xl font-bold">Konekt</h1>
+            <Target className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
+            <h1 className="text-lg sm:text-xl font-bold">Konekt</h1>
           </div>
-          <div className="flex items-center gap-4">
-            <div className="relative">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <div className="relative hidden sm:block">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder="Search..."
-                className="w-64 pl-9"
+                className="w-48 md:w-64 pl-9"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -871,46 +871,62 @@ Example: "Schedule demo call with John at Acme Corp"`;
               size="icon"
               onClick={toggleTheme}
               aria-label={theme === "light" ? "Mudar para modo escuro" : "Mudar para modo claro"}
+              className="h-9 w-9 sm:h-10 sm:w-10"
             >
               {theme === "light" ? (
-                <Moon className="h-5 w-5" />
+                <Moon className="h-4 w-4 sm:h-5 sm:w-5" />
               ) : (
-                <Sun className="h-5 w-5" />
+                <Sun className="h-4 w-4 sm:h-5 sm:w-5" />
               )}
             </Button>
+          </div>
+        </div>
+        {/* Mobile Search */}
+        <div className="sm:hidden border-t px-3 py-2">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              placeholder="Search..."
+              className="w-full pl-9"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="container px-4 py-6">
+      <main className="container px-3 sm:px-4 py-4 sm:py-6">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-6">
-            <TabsTrigger value="dashboard">
-              <TrendingUp className="mr-2 h-4 w-4" />
-              Dashboard
+          <TabsList className="mb-4 sm:mb-6 w-full flex-wrap h-auto gap-1 sm:gap-0">
+            <TabsTrigger value="dashboard" className="flex-1 min-w-[80px] text-xs sm:text-sm">
+              <TrendingUp className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Dashboard</span>
+              <span className="sm:hidden">Dash</span>
             </TabsTrigger>
-            <TabsTrigger value="contacts">
-              <Users className="mr-2 h-4 w-4" />
-              Contacts
+            <TabsTrigger value="contacts" className="flex-1 min-w-[80px] text-xs sm:text-sm">
+              <Users className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Contacts</span>
+              <span className="sm:hidden">Contact</span>
             </TabsTrigger>
-            <TabsTrigger value="deals">
-              <DollarSign className="mr-2 h-4 w-4" />
+            <TabsTrigger value="deals" className="flex-1 min-w-[80px] text-xs sm:text-sm">
+              <DollarSign className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
               Deals
             </TabsTrigger>
-            <TabsTrigger value="activities">
-              <Activity className="mr-2 h-4 w-4" />
-              Activities
+            <TabsTrigger value="activities" className="flex-1 min-w-[80px] text-xs sm:text-sm">
+              <Activity className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Activities</span>
+              <span className="sm:hidden">Activity</span>
             </TabsTrigger>
-            <TabsTrigger value="tasks">
-              <CheckSquare className="mr-2 h-4 w-4" />
+            <TabsTrigger value="tasks" className="flex-1 min-w-[80px] text-xs sm:text-sm">
+              <CheckSquare className="mr-1 sm:mr-2 h-3 w-3 sm:h-4 sm:w-4" />
               Tasks
             </TabsTrigger>
           </TabsList>
 
           {/* Dashboard Tab */}
           <TabsContent value="dashboard">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-3 sm:gap-4 md:gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="text-sm font-medium">
@@ -983,7 +999,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
             </div>
 
             {/* Recent Activity */}
-            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <div className="mt-4 sm:mt-6 grid gap-4 sm:gap-6 lg:grid-cols-2">
               <Card>
                 <CardHeader>
                   <CardTitle>Recent Activities</CardTitle>
@@ -1095,10 +1111,10 @@ Example: "Schedule demo call with John at Acme Corp"`;
 
           {/* Contacts Tab */}
           <TabsContent value="contacts">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-3">
               <div>
-                <h2 className="text-2xl font-bold">Contacts</h2>
-                <p className="text-muted-foreground">
+                <h2 className="text-xl sm:text-2xl font-bold">Contacts</h2>
+                <p className="text-sm text-muted-foreground">
                   {filteredContacts.length} contacts
                 </p>
               </div>
@@ -1113,7 +1129,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                 }}
               >
                 <DialogTrigger asChild>
-                  <Button>
+                  <Button className="w-full sm:w-auto">
                     <Plus className="mr-2 h-4 w-4" />
                     Add Contact
                   </Button>
@@ -1217,20 +1233,20 @@ Example: "Schedule demo call with John at Acme Corp"`;
               </Dialog>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
               {filteredContacts.map((contact) => {
                 const contactDeals = deals.filter(
                   (d) => d.contact_id === contact.id
                 );
                 return (
                   <Card key={contact.id} className="relative">
-                    <CardHeader className="pb-3">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <CardTitle className="text-lg">
+                    <CardHeader className="pb-2 sm:pb-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <CardTitle className="text-base sm:text-lg truncate">
                             {contact.name}
                           </CardTitle>
-                          <CardDescription>{contact.email}</CardDescription>
+                          <CardDescription className="text-xs sm:text-sm truncate">{contact.email}</CardDescription>
                         </div>
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
@@ -1274,26 +1290,26 @@ Example: "Schedule demo call with John at Acme Corp"`;
                         </DropdownMenu>
                       </div>
                     </CardHeader>
-                    <CardContent>
-                      <div className="space-y-2 text-sm">
+                    <CardContent className="pt-2 sm:pt-3">
+                      <div className="space-y-2 text-xs sm:text-sm">
                         {contact.phone && (
                           <div className="flex items-center gap-2 text-muted-foreground">
-                            <Phone className="h-4 w-4" />
-                            {contact.phone}
+                            <Phone className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                            <span className="truncate">{contact.phone}</span>
                           </div>
                         )}
                         {contact.company && (
                           <div className="flex items-center gap-2 text-muted-foreground">
-                            <Building className="h-4 w-4" />
-                            {contact.company}
+                            <Building className="h-3 w-3 sm:h-4 sm:w-4 flex-shrink-0" />
+                            <span className="truncate">{contact.company}</span>
                           </div>
                         )}
                         <div className="flex items-center gap-2 pt-2">
-                          <Badge variant="secondary">
+                          <Badge variant="secondary" className="text-xs">
                             {contactDeals.length} deals
                           </Badge>
                           {contactDeals.length > 0 && (
-                            <Badge variant="outline">
+                            <Badge variant="outline" className="text-xs">
                               {formatCurrency(
                                 contactDeals.reduce((sum, d) => sum + d.value, 0)
                               )}
@@ -1321,16 +1337,16 @@ Example: "Schedule demo call with John at Acme Corp"`;
 
           {/* Deals Tab - Pipeline View */}
           <TabsContent value="deals">
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-3">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
                 <div>
-                  <h2 className="text-2xl font-bold">Deal Pipeline</h2>
-                  <p className="text-muted-foreground">
+                  <h2 className="text-xl sm:text-2xl font-bold">Deal Pipeline</h2>
+                  <p className="text-sm text-muted-foreground">
                     {deals.length} total deals
                   </p>
                 </div>
                 <Select value={stageFilter} onValueChange={setStageFilter}>
-                  <SelectTrigger className="w-40">
+                  <SelectTrigger className="w-full sm:w-40">
                     <SelectValue placeholder="Filter by stage" />
                   </SelectTrigger>
                   <SelectContent>
@@ -1354,7 +1370,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                 }}
               >
                 <DialogTrigger asChild>
-                  <Button>
+                  <Button className="w-full sm:w-auto">
                     <Plus className="mr-2 h-4 w-4" />
                     Add Deal
                   </Button>
@@ -1438,7 +1454,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                           </FormItem>
                         )}
                       />
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormField
                           control={dealForm.control}
                           name="stage"
@@ -1524,7 +1540,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
             </div>
 
             {/* Kanban Pipeline */}
-            <div className="flex gap-4 overflow-x-auto pb-4">
+            <div className="flex gap-3 sm:gap-4 overflow-x-auto pb-4">
               {pipelineStages.map((stage) => {
                 const stageDeals = filteredDeals.filter(
                   (d) => d.stage === stage
@@ -1536,7 +1552,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                 return (
                   <div
                     key={stage}
-                    className="flex-shrink-0 w-72"
+                    className="flex-shrink-0 w-64 sm:w-72"
                     onDragOver={(e) => e.preventDefault()}
                     onDrop={(e) => {
                       const dealId = e.dataTransfer.getData("dealId");
@@ -1669,10 +1685,10 @@ Example: "Schedule demo call with John at Acme Corp"`;
 
           {/* Activities Tab */}
           <TabsContent value="activities">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-3">
               <div>
-                <h2 className="text-2xl font-bold">Activities</h2>
-                <p className="text-muted-foreground">
+                <h2 className="text-xl sm:text-2xl font-bold">Activities</h2>
+                <p className="text-sm text-muted-foreground">
                   {activities.length} activities logged
                 </p>
               </div>
@@ -1681,7 +1697,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                 onOpenChange={setActivityDialogOpen}
               >
                 <DialogTrigger asChild>
-                  <Button>
+                  <Button className="w-full sm:w-auto">
                     <Plus className="mr-2 h-4 w-4" />
                     Log Activity
                   </Button>
@@ -1837,7 +1853,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
               </Dialog>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {activities.map((activity) => {
                 const Icon = getActivityIcon(activity.type);
                 const contact = contacts.find(
@@ -1846,7 +1862,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                 const deal = deals.find((d) => d.id === activity.deal_id);
                 return (
                   <Card key={activity.id}>
-                    <CardContent className="flex items-start gap-4 p-4">
+                    <CardContent className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4 p-3 sm:p-4">
                       <div
                         className={cn(
                           "rounded-full p-2",
@@ -1865,31 +1881,32 @@ Example: "Schedule demo call with John at Acme Corp"`;
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <p className="font-medium">{activity.title}</p>
-                            <div className="flex items-center gap-2 mt-1 text-sm text-muted-foreground">
-                              <Badge variant="outline">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-2">
+                          <div className="flex-1">
+                            <p className="font-medium text-sm sm:text-base">{activity.title}</p>
+                            <div className="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm text-muted-foreground">
+                              <Badge variant="outline" className="text-xs">
                                 {getActivityTypeName(activity.type)}
                               </Badge>
                               {contact && (
                                 <span className="flex items-center gap-1">
                                   <Users className="h-3 w-3" />
-                                  {contact.name}
+                                  <span className="truncate max-w-[120px] sm:max-w-none">{contact.name}</span>
                                 </span>
                               )}
                               {deal && (
                                 <span className="flex items-center gap-1">
                                   <DollarSign className="h-3 w-3" />
-                                  {deal.title}
+                                  <span className="truncate max-w-[120px] sm:max-w-none">{deal.title}</span>
                                 </span>
                               )}
                             </div>
                           </div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1 sm:gap-2 w-full sm:w-auto">
                             <Button
                               variant="ghost"
                               size="sm"
+                              className="flex-1 sm:flex-none text-xs sm:text-sm h-8 sm:h-9"
                               onClick={() => toggleActivityComplete(activity)}
                             >
                               {activity.completed ? "Undo" : "Complete"}
@@ -1897,6 +1914,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                             <Button
                               variant="ghost"
                               size="icon"
+                              className="h-8 w-8 sm:h-9 sm:w-9"
                               onClick={() => {
                                 setDeletingItem({
                                   type: "activity",
@@ -1905,7 +1923,7 @@ Example: "Schedule demo call with John at Acme Corp"`;
                                 setDeleteDialogOpen(true);
                               }}
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <Trash2 className="h-3 w-3 sm:h-4 sm:w-4" />
                             </Button>
                           </div>
                         </div>
@@ -1941,16 +1959,16 @@ Example: "Schedule demo call with John at Acme Corp"`;
 
           {/* Tasks Tab */}
           <TabsContent value="tasks">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-3">
               <div>
-                <h2 className="text-2xl font-bold">Tasks</h2>
-                <p className="text-muted-foreground">
+                <h2 className="text-xl sm:text-2xl font-bold">Tasks</h2>
+                <p className="text-sm text-muted-foreground">
                   {pendingTasks} pending tasks
                 </p>
               </div>
               <Dialog open={taskDialogOpen} onOpenChange={setTaskDialogOpen}>
                 <DialogTrigger asChild>
-                  <Button>
+                  <Button className="w-full sm:w-auto">
                     <Plus className="mr-2 h-4 w-4" />
                     Add Task
                   </Button>
@@ -2080,14 +2098,14 @@ Example: "Schedule demo call with John at Acme Corp"`;
               </Dialog>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-3 sm:gap-4 grid-cols-1 md:grid-cols-3">
               {/* Pending */}
               <div>
-                <h3 className="font-semibold mb-3 flex items-center gap-2">
+                <h3 className="font-semibold mb-3 flex items-center gap-2 text-sm sm:text-base">
                   <Clock className="h-4 w-4" />
                   Pending ({tasks.filter((t) => t.status === TaskStatus.Pending).length})
                 </h3>
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   {tasks
                     .filter((t) => t.status === TaskStatus.Pending)
                     .map((task) => (
@@ -2108,11 +2126,11 @@ Example: "Schedule demo call with John at Acme Corp"`;
 
               {/* In Progress */}
               <div>
-                <h3 className="font-semibold mb-3 flex items-center gap-2">
+                <h3 className="font-semibold mb-3 flex items-center gap-2 text-sm sm:text-base">
                   <Activity className="h-4 w-4" />
                   In Progress ({tasks.filter((t) => t.status === TaskStatus.InProgress).length})
                 </h3>
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   {tasks
                     .filter((t) => t.status === TaskStatus.InProgress)
                     .map((task) => (
@@ -2133,11 +2151,11 @@ Example: "Schedule demo call with John at Acme Corp"`;
 
               {/* Completed */}
               <div>
-                <h3 className="font-semibold mb-3 flex items-center gap-2">
+                <h3 className="font-semibold mb-3 flex items-center gap-2 text-sm sm:text-base">
                   <CheckSquare className="h-4 w-4" />
                   Completed ({tasks.filter((t) => t.status === TaskStatus.Completed).length})
                 </h3>
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   {tasks
                     .filter((t) => t.status === TaskStatus.Completed)
                     .slice(0, 5)

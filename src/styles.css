@@ -136,3 +136,88 @@ code {
 		@apply bg-background text-foreground;
 	}
 }
+
+/* Mobile Responsive Styles */
+@layer utilities {
+	/* Container responsive */
+	.container {
+		@apply px-4 sm:px-6 lg:px-8;
+		max-width: 100%;
+	}
+
+	/* Mobile-friendly cards */
+	@media (max-width: 640px) {
+		.mobile-stack {
+			@apply flex-col;
+		}
+
+		.mobile-full {
+			@apply w-full;
+		}
+
+		.mobile-hidden {
+			@apply hidden;
+		}
+
+		.mobile-text-sm {
+			@apply text-sm;
+		}
+
+		.mobile-p-2 {
+			@apply p-2;
+		}
+		
+		/* Reduce card padding on mobile */
+		.card {
+			@apply p-3;
+		}
+	}
+
+	/* Responsive grid adjustments */
+	.responsive-grid {
+		@apply grid gap-4;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	}
+
+	@media (max-width: 640px) {
+		.responsive-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	/* Touch-friendly buttons */
+	@media (max-width: 640px) {
+		button, a {
+			min-height: 44px;
+		}
+	}
+
+	/* Responsive text */
+	.responsive-heading {
+		@apply text-lg sm:text-xl md:text-2xl;
+	}
+
+	/* Mobile dialog */
+	@media (max-width: 640px) {
+		[role="dialog"] {
+			@apply w-full max-w-full m-2 max-h-[90vh] overflow-y-auto;
+		}
+		
+		/* Adjust dialog content padding */
+		[role=\"dialog\"] > div {
+			@apply p-4;
+		}
+	}
+	
+	/* Scrollbar improvements for mobile */
+	@media (max-width: 640px) {
+		.overflow-x-auto::-webkit-scrollbar {
+			height: 4px;
+		}
+		
+		.overflow-x-auto::-webkit-scrollbar-thumb {
+			background: hsl(var(--muted-foreground) / 0.3);
+			border-radius: 2px;
+		}
+	}
+}
